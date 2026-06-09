@@ -1,0 +1,110 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+.container {
+    width: 1000px;
+    margin: 60px auto;
+    background-color: white;
+    padding: 35px;
+    border-radius: 10px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.button-area {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.button-area a {
+    padding: 10px 15px;
+    background-color: #222;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.button-area a:hover {
+    background-color: #444;
+}
+
+h2 {
+    margin-bottom: 15px;
+    border-bottom: 2px solid #222;
+    padding-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #333;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+.empty-text {
+    text-align: center;
+    color: #777;
+    padding: 30px;
+}
+
+.home-btn {
+    display: inline-block;
+    margin-top: 25px;
+    color: #333;
+    text-decoration: none;
+}
+
+.action-btn {
+    padding: 7px 10px;
+    background-color: #222;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 13px;
+    margin: 0 3px;
+}
+
+.delete-btn {
+    background-color: #777;
+}
+
+/* 페이징 */
+.paging {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.paging a {
+    display: inline-block;
+    padding: 8px 12px;
+    margin: 0 3px;
+    border: 1px solid #ccc;
+    color: #333;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.paging a.active {
+    background-color: #222;
+    color: white;
+    border-color: #222;
+}

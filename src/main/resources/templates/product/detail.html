@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>상품 상세 조회</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 700px;
+            margin: 80px auto;
+            background-color: white;
+            padding: 35px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            border-bottom: 2px solid #222;
+            padding-bottom: 10px;
+        }
+
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .detail-table th {
+            width: 180px;
+            background-color: #333;
+            color: white;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .detail-table td {
+            border: 1px solid #ddd;
+            padding: 14px;
+            color: #333;
+        }
+
+        .description {
+            min-height: 120px;
+            line-height: 1.6;
+        }
+
+        .file-area {
+            margin-top: 30px;
+        }
+
+        .file-list {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .file-box {
+            width: 130px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: #fafafa;
+            padding: 8px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .file-box img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .file-name {
+            font-size: 12px;
+            color: #333;
+            word-break: break-all;
+        }
+
+        .empty-file {
+            color: #777;
+            font-size: 14px;
+            padding: 15px 0;
+        }
+
+        .button-area {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .button-area a {
+            padding: 10px 15px;
+            background-color: #222;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .button-area a:hover {
+            background-color: #444;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            color: #333;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>상품 상세 조회</h1>
+
+    <h2>상품 정보</h2>
+
+    <table class="detail-table">
+        <tr>
+            <th>상품명</th>
+            <td th:text="${product.name}"></td>
+        </tr>
+
+        <tr>
+            <th>상품 가격</th>
+            <td th:text="${product.price}"></td>
+        </tr>
+
+        <tr>
+            <th>상품 설명</th>
+            <td class="description" th:text="${product.description}"></td>
+        </tr>
+
+        <tr>
+            <th>상품 재고</th>
+            <td th:text="${product.stock}"></td>
+        </tr>
+
+        <tr>
+            <th>등록일</th>
+            <td th:text="${product.createdAt}"></td>
+        </tr>
+    </table>
+
+    <!-- 첨부파일 / 상품 이미지 영역 -->
+    <div class="file-area">
+
+        <h2>상품 첨부파일</h2>
+
+        <!-- 파일이 있을 때 -->
+        <div class="file-list" th:if="${productFiles != null and !#lists.isEmpty(productFiles)}">
+
+            <div class="file-box" th:each="file : ${productFiles}">
+
+                <!-- 이미지 출력 -->
+                <img th:src="@{/products/files/{savedName}(savedName=${file.savedName})}"
+                     th:alt="${file.originalName}">
+
+                <!-- 원본 파일명 -->
+                <div class="file-name" th:text="${file.originalName}">
+                    파일명
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- 파일이 없을 때 -->
+        <div class="empty-file" th:if="${productFiles == null or #lists.isEmpty(productFiles)}">
+            등록된 첨부파일이 없습니다.
+        </div>
+
+    </div>
+
+    <div class="button-area">
+        <a th:href="@{/products/edit/{id}(id=${product.id})}">수정하기</a>
+        <a th:href="@{/products/delete/{id}(id=${product.id})}">삭제하기</a>
+    </div>
+
+    <a th:href="@{/products/admin}" class="back-btn">목록으로 돌아가기</a>
+
+</div>
+
+</body>
+</html>

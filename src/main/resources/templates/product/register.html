@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>상품 등록</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 500px;
+            margin: 80px auto;
+            background-color: white;
+            padding: 35px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        .file-upload-box {
+            width: 100%;
+            height: 180px;
+            border: 1px dashed #aaa;
+            border-radius: 8px;
+            background-color: #fafafa;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .file-upload-box p {
+            margin: 0;
+            font-size: 14px;
+            color: #111;
+        }
+
+        .file-upload-box input[type="file"] {
+            display: none;
+        }
+
+        .file-add-btn {
+            display: inline-block;
+            width: auto;
+            padding: 5px 10px;
+            border: 1px solid #999;
+            background-color: white;
+            color: #111;
+            font-size: 13px;
+            border-radius: 2px;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .file-add-btn:hover {
+            background-color: #eee;
+        }
+
+        .preview-area {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .preview-box {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: #f8f8f8;
+        }
+
+        .preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 22px;
+            height: 22px;
+            border: none;
+            border-radius: 50%;
+            background-color: #666;
+            color: white;
+            font-size: 13px;
+            line-height: 22px;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .button-area {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .button-area button,
+        .button-area a {
+            width: 48%;
+            text-align: center;
+            padding: 12px 0;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .button-area button {
+            border: none;
+            background-color: #222;
+            color: white;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            background-color: #ddd;
+            color: #222;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>상품 등록</h1>
+
+    <form th:action="@{/products}" method="post" enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label for="name">상품명</label>
+            <input type="text" id="name" name="name" placeholder="상품명을 입력하세요" required>
+        </div>
+
+        <div class="form-group">
+            <label for="price">상품 가격</label>
+            <input type="number" id="price" name="price" placeholder="상품 가격을 입력하세요" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">상품 설명</label>
+            <textarea id="description" name="description" placeholder="상품 설명을 입력하세요"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="stock">상품 재고</label>
+            <input type="number" id="stock" name="stock" placeholder="상품 재고를 입력하세요" required>
+        </div>
+
+        <!-- 첨부파일 -->
+        <div class="form-group">
+            <label for="files">첨부파일</label>
+
+            <div class="file-upload-box">
+                <p>파일을 드래그 하세요</p>
+                <p>또는</p>
+
+                <label for="files" class="file-add-btn">+ 파일 추가</label>
+                <input type="file" id="files" name="files" multiple accept="image/*">
+            </div>
+
+            <!-- 선택한 이미지 미리보기 영역 -->
+            <div id="previewArea" class="preview-area"></div>
+        </div>
+
+        <div class="button-area">
+            <button type="submit">등록하기</button>
+            <a th:href="@{/products/admin}" class="back-btn">목록으로</a>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+    const fileInput = document.getElementById("files");
+    const previewArea = document.getElementById("previewArea");
+
+    fileInput.addEventListener("change", function () {
+        previewArea.innerHTML = "";
+
+        const files = fileInput.files;
+
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+
+            if (!file.type.startsWith("image/")) {
+                continue;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                const previewBox = document.createElement("div");
+                previewBox.className = "preview-box";
+
+                const img = document.createElement("img");
+                img.src = e.target.result;
+
+                const removeBtn = document.createElement("button");
+                removeBtn.type = "button";
+                removeBtn.className = "remove-btn";
+                removeBtn.innerText = "X";
+
+                removeBtn.addEventListener("click", function () {
+                    previewBox.remove();
+                });
+
+                previewBox.appendChild(img);
+                previewBox.appendChild(removeBtn);
+                previewArea.appendChild(previewBox);
+            };
+
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+
+</body>
+</html>

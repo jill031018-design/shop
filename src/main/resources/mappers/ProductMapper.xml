@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.human.shop.mapper.ProductMapper">
+    <select id="selectProductList"
+            parameterType="com.human.shop.vo.ProductPageVO"
+            resultType="com.human.shop.vo.ProductVO">
+        select 
+            id,
+            name,
+            price,
+            description,
+            stock,
+            created_at,
+            deleted
+        from product
+        where deleted=0
+        order by id desc
+        LIMIT #{offset},#{size}
+    </select>
+    
+
+    <insert id="insertProduct"
+            parameterType="com.human.shop.vo.ProductVO"
+            useGeneratedKeys="true"
+            keyProperty="id">
+        
+        insert into product (
+            name,
+            price,
+            description,
+            stock,
+            created_at
+        )
+        values (
+            #{name},
+            #{price},
+            #{description},
+            #{stock},
+            NOW()
+        )
+    </insert>
+
+    <select id="getProductById"
+            parameterType = "long"
+            resultType="com.human.shop.vo.ProductVO">
+        
+        select *
+        from product
+        where deleted=0 and id=#{id}
+    </select>
+    <select id="getCount"
+            resultType="int">
+        select count(*)
+        from product
+        where deleted=0
+    </select>
+    <update id="updateById"
+            parameterType="com.human.shop.vo.ProductVO"
+            useGeneratedKeys="true"
+            keyProperty="id">
+
+        update product
+        set 
+            name=#{name},
+            price=#{price},
+            description=#{description},
+            stock=#{stock}
+        where id=#{id}
+    </update>
+    <!-- 디비에서는 정보를 삭제하지 않음-->
+    <update id="deleteById"
+            parameterType="long">
+        update product
+        set
+            deleted=1
+        where id=#{id}
+    </update>
+</mapper>
